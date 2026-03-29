@@ -1,44 +1,52 @@
 # Pitch (3 minutos)
 
-> [!TIP]
-> Você pode usar alguns slides pra apoiar no seu Pitch e mostrar sua solução na prática.
- 
-## Roteiro Sugerido
+## 1. O Problema (30 seg)
 
-### 1. O Problema (30 seg)
-> Qual dor do cliente você resolve?
+Muitas pessoas enfrentam dificuldades para controlar seus gastos mensais e entender para onde o dinheiro está indo.
 
-[Sua descrição aqui]
-
-### 2. A Solução (1 min)
-> Como seu agente resolve esse problema?
-
-[Sua descrição aqui]
-
-### 3. Demonstração (1 min)
-> Mostre o agente funcionando (pode ser gravação de tela)
-
-[Descreva o que será mostrado]
-
-### 4. Diferencial e Impacto (30 seg)
-> Por que essa solução é inovadora e qual é o impacto dela na sociedade?
-
-[Sua descrição aqui]
+Mesmo com acesso a extratos bancários, falta clareza e orientação para tomar decisões financeiras melhores.
 
 ---
 
-## Checklist do Pitch
+## 2. A Solução (1 min)
 
-- [ ] Duração máxima de 3 minutos
-- [ ] Problema claramente definido
-- [ ] Solução demonstrada na prática
-- [ ] Diferencial explicado
-- [ ] Áudio e vídeo com boa qualidade
+Para resolver isso, desenvolvi o FinBot, um agente financeiro inteligente baseado em IA.
+
+Ele analisa automaticamente os dados de transações do usuário e fornece insights claros sobre seus gastos, como:
+
+- Total gasto no período
+- Categoria com maior despesa
+- Sugestões simples de economia
+
+Além disso, o agente responde perguntas de forma segura, sem inventar informações, garantindo confiabilidade.
+
+---
+
+## 3. Demonstração (1 min)
+
+Na demonstração, mostro:
+
+1. A interface do sistema rodando no navegador
+2. Os dados financeiros carregados (transações do usuário)
+3. Uma pergunta como:
+   "Quanto eu gastei?"
+4. O agente respondendo com base nos dados reais
+5. Uma pergunta fora do escopo, mostrando que o agente responde de forma segura
+
+---
+
+## 4. Diferencial e Impacto (30 seg)
+
+O diferencial do FinBot está na combinação de:
+
+- Simplicidade de uso
+- Respostas baseadas em dados reais
+- Segurança contra alucinações
+
+O impacto é ajudar pessoas a terem mais controle financeiro, promovendo educação financeira e melhores decisões no dia a dia.
 
 ---
 
 ## Link do Vídeo
 
-> Cole aqui o link do seu pitch (YouTube, Loom, Google Drive, etc.)
-
-[Link do vídeo]
+[Coloque aqui o link do seu vídeo]

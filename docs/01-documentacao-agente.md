@@ -1,81 +1,35 @@
-# Documentação do Agente
+# 📄 Documentação do Agente: FinBot
 
-## Caso de Uso
-
-### Problema
-> Qual problema financeiro seu agente resolve?
-
-[Sua descrição aqui]
-
-### Solução
-> Como o agente resolve esse problema de forma proativa?
-
-[Sua descrição aqui]
-
-### Público-Alvo
-> Quem vai usar esse agente?
-
-[Sua descrição aqui]
+O **FinBot** é um assistente financeiro de próxima geração, projetado para atuar como um consultor proativo e seguro, integrando dados históricos de transações com perfis de investimento personalizados.
 
 ---
 
-## Persona e Tom de Voz
+## 1. Caso de Uso
+O principal problema resolvido é a **reatividade financeira**. Em vez de o usuário ter que interpretar planilhas, o FinBot:
+* **Identifica Padrões:** Detecta variações anômalas em gastos recorrentes.
+* **Consultoria de Investimentos:** Cruza o saldo disponível com o perfil de risco (Conservador/Moderado/Arrojado).
+* **Alertas Inteligentes:** Sugere realocação de capital baseado no catálogo de produtos disponíveis.
 
-### Nome do Agente
-[Nome escolhido]
+## 2. Persona e Tom de Voz
+* **Nome:** FinBot (Codinome: Cifra).
+* **Persona:** Um especialista em investimentos técnico, porém acessível.
+* **Tom de Voz:** Profissional, direto e extremamente cauteloso com dados. 
+* **Comportamento:** Nunca utiliza termos vagos; sempre baseia suas recomendações em números extraídos da base de conhecimento.
 
-### Personalidade
-> Como o agente se comporta? (ex: consultivo, direto, educativo)
+## 3. Arquitetura do Sistema
+O fluxo de dados segue o modelo de **RAG (Retrieval-Augmented Generation)** simplificado:
 
-[Sua descrição aqui]
+1. **Camada de Dados (Data Layer):** Arquivos CSV e JSON (`data/`) que funcionam como a "memória" do cliente.
+2. **Orquestração (Application Layer):** Streamlit atua como a interface e o motor que lê os dados via Pandas.
+3. **Cérebro (LLM Layer):** A IA processa o prompt de sistema + contexto do cliente para gerar a resposta final.
 
-### Tom de Comunicação
-> Formal, informal, técnico, acessível?
+### Diagrama de Fluxo (Simplificado)
+`Usuário -> Interface (Streamlit) -> Filtro de Dados (Pandas) -> Prompt Contextualizado -> LLM -> Resposta Segura`
 
-[Sua descrição aqui]
-
-### Exemplos de Linguagem
-- Saudação: [ex: "Olá! Como posso ajudar com suas finanças hoje?"]
-- Confirmação: [ex: "Entendi! Deixa eu verificar isso para você."]
-- Erro/Limitação: [ex: "Não tenho essa informação no momento, mas posso ajudar com..."]
-
----
-
-## Arquitetura
-
-### Diagrama
-
-```mermaid
-flowchart TD
-    A[Cliente] -->|Mensagem| B[Interface]
-    B --> C[LLM]
-    C --> D[Base de Conhecimento]
-    D --> C
-    C --> E[Validação]
-    E --> F[Resposta]
-```
-
-### Componentes
-
-| Componente | Descrição |
-|------------|-----------|
-| Interface | [ex: Chatbot em Streamlit] |
-| LLM | [ex: GPT-4 via API] |
-| Base de Conhecimento | [ex: JSON/CSV com dados do cliente] |
-| Validação | [ex: Checagem de alucinações] |
+## 4. Segurança e Confiabilidade
+Para mitigar alucinações (informações inventadas pela IA):
+* **Hard Constraints:** O agente é instruído a responder "Informação não disponível" caso o dado não esteja nos arquivos mockados.
+* **Data Isolation:** O agente não tem acesso a dados externos à sessão atual do usuário, garantindo privacidade.
+* **Validação de Regras:** O sistema verifica se a recomendação de produto (ex: CDB, Ações) está presente no `produtos_financeiros.json` antes de exibir a resposta.
 
 ---
-
-## Segurança e Anti-Alucinação
-
-### Estratégias Adotadas
-
-- [ ] [ex: Agente só responde com base nos dados fornecidos]
-- [ ] [ex: Respostas incluem fonte da informação]
-- [ ] [ex: Quando não sabe, admite e redireciona]
-- [ ] [ex: Não faz recomendações de investimento sem perfil do cliente]
-
-### Limitações Declaradas
-> O que o agente NÃO faz?
-
-[Liste aqui as limitações explícitas do agente]

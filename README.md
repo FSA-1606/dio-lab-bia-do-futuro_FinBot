@@ -1,149 +1,77 @@
-# 🤖 Agente Financeiro Inteligente com IA Generativa
+FinBot - Assistente Financeiro Inteligente com IA Generativa
 
-## Contexto
-
-Os assistentes virtuais no setor financeiro estão evoluindo de simples chatbots reativos para **agentes inteligentes e proativos**. Neste desafio, você vai idealizar e prototipar um agente financeiro que utiliza IA Generativa para:
-
-- **Antecipar necessidades** ao invés de apenas responder perguntas
-- **Personalizar** sugestões com base no contexto de cada cliente
-- **Cocriar soluções** financeiras de forma consultiva
-- **Garantir segurança** e confiabilidade nas respostas (anti-alucinação)
-
-> [!TIP]
-> Na pasta [`examples/`](./examples/) você encontra referências de implementação para cada etapa deste desafio.
+O **FinBot** é um agente financeiro proativo desenvolvido para transformar a gestão de finanças pessoais. Diferente de chatbots tradicionais, o FinBot utiliza IA Generativa para analisar o contexto histórico e o perfil do cliente, oferecendo consultoria personalizada, antecipando necessidades e garantindo a segurança das informações através de técnicas de redução de alucinação.
 
 ---
 
-## O Que Você Deve Entregar
+Caso de Uso
+O agente resolve o problema da falta de proatividade no setor bancário. Ele atua como um **consultor financeiro 24/7** que:
+* Analisa o histórico de transações (`transacoes.csv`).
+* Respeita o perfil de risco do usuário (`perfil_investidor.json`).
+* Recomenda produtos reais disponíveis no catálogo (`produtos_financeiros.json`).
 
-### 1. Documentação do Agente
-
-Defina **o que** seu agente faz e **como** ele funciona:
-
-- **Caso de Uso:** Qual problema financeiro ele resolve? (ex: consultoria de investimentos, planejamento de metas, alertas de gastos)
-- **Persona e Tom de Voz:** Como o agente se comporta e se comunica?
-- **Arquitetura:** Fluxo de dados e integração com a base de conhecimento
-- **Segurança:** Como evitar alucinações e garantir respostas confiáveis?
-
-📄 **Template:** [`docs/01-documentacao-agente.md`](./docs/01-documentacao-agente.md)
-
----
-
-### 2. Base de Conhecimento
-
-Utilize os **dados mockados** disponíveis na pasta [`data/`](./data/) para alimentar seu agente:
-
-| Arquivo | Formato | Descrição |
-|---------|---------|-----------|
-| `transacoes.csv` | CSV | Histórico de transações do cliente |
-| `historico_atendimento.csv` | CSV | Histórico de atendimentos anteriores |
-| `perfil_investidor.json` | JSON | Perfil e preferências do cliente |
-| `produtos_financeiros.json` | JSON | Produtos e serviços disponíveis |
-
-Você pode adaptar ou expandir esses dados conforme seu caso de uso.
-
-📄 **Template:** [`docs/02-base-conhecimento.md`](./docs/02-base-conhecimento.md)
+ Tecnologias Utilizadas
+* **Linguagem:** Python 3.x
+* **Interface:** [Streamlit](https://streamlit.io/)
+* **Processamento de Dados:** Pandas
+* **IA:** LLM integrada via API (GPT/Gemini/Ollama)
+* **Ambiente:** Lab desenvolvido em ambiente VS Code e Windows
 
 ---
 
-### 3. Prompts do Agente
-
-Documente os prompts que definem o comportamento do seu agente:
-
-- **System Prompt:** Instruções gerais de comportamento e restrições
-- **Exemplos de Interação:** Cenários de uso com entrada e saída esperada
-- **Tratamento de Edge Cases:** Como o agente lida com situações limite
-
-📄 **Template:** [`docs/03-prompts.md`](./docs/03-prompts.md)
-
----
-
-### 4. Aplicação Funcional
-
-Desenvolva um **protótipo funcional** do seu agente:
-
-- Chatbot interativo (sugestão: Streamlit, Gradio ou similar)
-- Integração com LLM (via API ou modelo local)
-- Conexão com a base de conhecimento
-
-📁 **Pasta:** [`src/`](./src/)
-
----
-
-### 5. Avaliação e Métricas
-
-Descreva como você avalia a qualidade do seu agente:
-
-**Métricas Sugeridas:**
-- Precisão/assertividade das respostas
-- Taxa de respostas seguras (sem alucinações)
-- Coerência com o perfil do cliente
-
-📄 **Template:** [`docs/04-metricas.md`](./docs/04-metricas.md)
-
----
-
-### 6. Pitch
-
-Grave um **pitch de 3 minutos** (estilo elevador) apresentando:
-
-- Qual problema seu agente resolve?
-- Como ele funciona na prática?
-- Por que essa solução é inovadora?
-
-📄 **Template:** [`docs/05-pitch.md`](./docs/05-pitch.md)
-
----
-
-## Ferramentas Sugeridas
-
-Todas as ferramentas abaixo possuem versões gratuitas:
-
-| Categoria | Ferramentas |
-|-----------|-------------|
-| **LLMs** | [ChatGPT](https://chat.openai.com/), [Copilot](https://copilot.microsoft.com/), [Gemini](https://gemini.google.com/), [Claude](https://claude.ai/), [Ollama](https://ollama.ai/) |
-| **Desenvolvimento** | [Streamlit](https://streamlit.io/), [Gradio](https://www.gradio.app/), [Google Colab](https://colab.research.google.com/) |
-| **Orquestração** | [LangChain](https://www.langchain.com/), [LangFlow](https://www.langflow.org/), [CrewAI](https://www.crewai.com/) |
-| **Diagramas** | [Mermaid](https://mermaid.js.org/), [Draw.io](https://app.diagrams.net/), [Excalidraw](https://excalidraw.com/) |
-
----
-
-## Estrutura do Repositório
-
-```
+## 📁 Estrutura do Repositório
+```text
 📁 lab-agente-financeiro/
 │
-├── 📄 README.md
+├── 📄 README.md                 <-- Você está aqui
 │
-├── 📁 data/                          # Dados mockados para o agente
-│   ├── historico_atendimento.csv     # Histórico de atendimentos (CSV)
-│   ├── perfil_investidor.json        # Perfil do cliente (JSON)
-│   ├── produtos_financeiros.json     # Produtos disponíveis (JSON)
-│   └── transacoes.csv                # Histórico de transações (CSV)
+├── 📁 data/                     # Base de conhecimento (Mock)
+│   ├── historico_atendimento.csv
+│   ├── perfil_investidor.json
+│   └── transacoes.csv
 │
-├── 📁 docs/                          # Documentação do projeto
-│   ├── 01-documentacao-agente.md     # Caso de uso e arquitetura
-│   ├── 02-base-conhecimento.md       # Estratégia de dados
-│   ├── 03-prompts.md                 # Engenharia de prompts
-│   ├── 04-metricas.md                # Avaliação e métricas
-│   └── 05-pitch.md                   # Roteiro do pitch
+├── 📁 docs/                     # Documentação detalhada
+│   ├── 01-documentacao-agente.md
+│   ├── 02-base-conhecimento.md
+│   ├── 03-prompts.md
+│   ├── 04-metricas.md
+│   └── 05-pitch.md              # Roteiro da apresentação
 │
-├── 📁 src/                           # Código da aplicação
-│   └── app.py                        # (exemplo de estrutura)
-│
-├── 📁 assets/                        # Imagens e diagramas
-│   └── ...
-│
-└── 📁 examples/                      # Referências e exemplos
-    └── README.md
+├── 📁 src/                      # Código fonte
+│   └── app.py                   # Aplicação Streamlit
 ```
 
 ---
 
-## Dicas Finais
+Como Executar
+1. **Clone o repositório:**
+   ```bash
+   git clone https://github.com/seu-usuario/lab-agente-financeiro.git
+   ```
+2. **Instale as dependências:**
+   ```bash
+   pip install streamlit pandas
+   ```
+3. **Inicie o FinBot:**
+   ```bash
+   py -m streamlit run src/app.py
+   ```
 
-1. **Comece pelo prompt:** Um bom system prompt é a base de um agente eficaz
-2. **Use os dados mockados:** Eles garantem consistência e evitam problemas com dados sensíveis
-3. **Foque na segurança:** No setor financeiro, evitar alucinações é crítico
-4. **Teste cenários reais:** Simule perguntas que um cliente faria de verdade
-5. **Seja direto no pitch:** 3 minutos passam rápido, vá ao ponto
+---
+
+Segurança e Anti-Alucinação
+Para garantir a confiabilidade no setor financeiro, o FinBot utiliza:
+* **Grounding:** Respostas estritamente baseadas nos dados fornecidos nos arquivos JSON e CSV.
+* **System Prompt Rigoroso:** Instruções que impedem a invenção de taxas ou produtos não listados na base de conhecimento.
+* **Validação de Contexto:** Cruzamento entre o perfil de investidor e o risco do produto recomendado.
+
+Métricas de Avaliação
+* **Assertividade:** O agente recomenda apenas produtos condizentes com o perfil do cliente.
+* **Segurança:** Taxa zero de recomendação de produtos inexistentes no catálogo.
+* **Proatividade:** Capacidade de identificar gastos excessivos sem intervenção do usuário.
+
+---
+**Desenvolvido por Fernando Andrade durante o desafio de IA Generativa.**
+
+---
+
